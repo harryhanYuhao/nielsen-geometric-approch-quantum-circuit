@@ -1,0 +1,29 @@
+\chapter{Definitions of Circuits}
+
+\begin{definition}[QAC Circuits]
+   A $\text{QNC}^k$ circuits on $n$ qubits consists $O(\log^k n)$ layers of parallelized quantum gates and a polynomial number of ancillae qubits.
+Any single qubit unitaries and generalized Toffoli gates are allowed and they can be parallelized.
+\end{definition}
+\begin{definition}[QNC Circuits]
+    A $\text{QNC}^k$ circuits on $n$ qubits consists $O(\log^k n)$ layers of parallelized quantum gates and a polynomial number of ancillae qubits.
+Single and two qubit gates are allowed, and they can be parallelized.
+\end{definition}
+
+\section{Some Known Bounds}
+
+\begin{table}
+    \centering
+\begin{tabular}{ccccc}
+\hline
+Hard Function & Depth & Auxilliary Qubits & Guarantee & Ref \\
+\hline 
+$n$-Parity    & $O(1)$ & sublinear & Worst Case & \cite{fang2003quantumlowerboundsfanout}\\
+$n$-Parity  & $2$  & Any number & Worst Case & \cite{padé2020depth2qaccircuitssimulate}\\
+$n$-Parity  & $2$  & Any number & Average Case & \cite{rosenthal2020boundsqac0complexityapproximating}\\
+$n$-Parity  & $O(1)$  & $(On/d)$ & Average Case & \cite{rosenthal2020boundsqac0complexityapproximating}\\
+$n$-Parity  & $O(1)$  & $\frac{1}{2} n^{1/d}$ & Average Case & \cite{Nadimpalli_2024}\\
+\hline
+\end{tabular}
+\caption{Lower Bounds On QAC circuits. 
+QAC circuits with depth and number of axuilliary qubits lower than shown on the table can not compute the given hard function. Worse case means there is an input such that the circuit can not compute. The average case means that the quantum circuit can not comput the function with probability greater than $1/2$.}
+\end{table}

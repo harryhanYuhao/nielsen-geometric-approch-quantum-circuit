@@ -1,0 +1,392 @@
+\chapter{Nielson's Approach}
+
+\section{Hamiltonian Control Problem}
+
+\subsection{Local Metric}
+
+Given a unitary $U \in SU(2^n)$, we want to find a traceless Hamiltonian that synthesise it. 
+The Hamiltonian has the Pauli expansion 
+$$
+H(t) = \sum_{\sigma} \gamma^{\sigma}(t) \sigma
+$$
+For simplicity, we will write $\gamma^{\sigma}(t)$ as $\gamma$.
+Shroedinger's equation requires that 
+$$
+\frac{dV}{dt} = - iH(t) V,  V(0) = I, V(1) = U
+$$
+
+Our goal is to find a proper cost function that represents the complexity of the circuit.
+
+Define the cost as $c_{f}(\gamma)$ as
+$$
+    c_f(\gamma) := \int^1_0 f(\gamma(t))dt
+$$
+where $f: \mathbb{R}^{4^n-1}\rightarrow \mathbb{R}$ is the function of cost of control fucntion $\gamma(t)$.
+
+We define the cost of $U$ as 
+$$
+c_f(U) := \inf_{\gamma} c_f(\gamma)
+$$
+
+We have the following requirement for the cost function $f$
+
+\begin{enumerate}
+    \item It shall be smooth,
+    \item It shall be positive homogeneous of degree 1, i.e. $f(\alpha x) = \alpha f(x)$ for $\alpha > 0$,
+    \item It shall satisfy the triangle inequality, i.e. $f(x+y) \leq f(x) + f(y)$,
+    \item Its infimum shall be attained
+\end{enumerate}
+
+Let us recall the definition of a local metric on manifold $M$. 
+
+\begin{definition}[Local Metric]
+    A \emph{manifold with local metric} $M$ is equipped with a function $F: TM \rightarrow [0, \infty)$. 
+    We evalute $F$ as $F(x, y)$ where $x \in M$ and $y \in T_xM$.
+
+    We require the metric to satisfy
+    \begin{enumerate}
+        \item $F(x, y) \geq 0$ and equality iff $y = 0$ 
+        \item $F(x, y)$ is homogeneous of degree 1 in $y$
+        \item $F(x, y)$ is smooth in $y$ for $y \neq 0$
+        \item $F(x, y)$ satisfies the triangle inequality on $y$.
+    \end{enumerate}
+\end{definition}
+
+Notice that this is exactly what we require for the cost function of the Hamiltonian control problem.
+
+So if we define the local metric $F$ on $SU(2^n)$ as 
+$$
+F(U, y) = f(\gamma)
+$$
+where $\gamma$ is vector whose coordinate are the natural adapted coordinate of $y$ at $U$, $F$ is indeed a local metric with our previous requiremnt on the cost function $f$.
+
+Moreover, the length of the curve $U(t)$ are defined as
+
+$$
+l_F(U(t)) = \int_I F(U(t), \frac{dU}{dt}) dt
+$$
+
+$F$ is also a special type of metric called right-invariant local metric.
+Recall the definition of right-invariant local metric.
+\begin{definition}[Right Invariant Local Metric]
+    A local metric $F$ on a Lie group $G$ is called right-invariant if 
+    $$
+    F(x, r_{x*}(y)) = F(e, y)
+    $$
+    where $e$ is the identity of Lie group, $r(x)$ is right multiplication ($r_x: y \mapsto yx$) and $r_{x*}: T_eM\rightarrow T_{x}M$ is the pushforward of $r_x$.
+\end{definition}
+
+\subsection{Natural Adapted Pauli Coordinate}
+
+Let us focus on the manifold $SU(2^n)$ that represents all quantum circuits on $n$ qubits. 
+We shall set up a coordinate chart on $SU(2^n)$ in the following way. 
+(Recall the dimension of $SU(n)$ is $n^2 - 1$)
+
+Let $x \in \mathbb{R}^{4n-1}$. We have the following exponential map
+$$
+\psi: \mathbb{R}^{4^n-1} \rightarrow SU(2^n),  x \mapsto \exp(-i\ x\cdot \sigma)
+$$
+Where $\sigma$ denote the vector of all generalised Pauli matrices on $n$ qubits (which there are $4^n -1$ if we remove identity). 
+The central dot ($\cdot$) simply denote the usual inner product. 
+
+This map unto but not one to one. Given $U \in SU(2^n)$, we can restrict the domain of $\psi$, we can make it a smooth bijective on a small neigbourhood of $U$. Denote this bijection $\left. \psi \right|_U$. 
+The collection of inverse $\psi |_U: SU(2^n) \rightarrow R^{4^n-1}$ for $U\in SU(2^n)$ is our desired chart. 
+
+We call this adapted coordinate of $SU(2^n)$, which is indexed by the set of Pauli matrices $\sigma$.
+
+The coordinate of $V$ centered in a neighbourhood of $U$ can be computed in this way  (utilising the fact that Pauli matrices are orthognol under Hilbert Smith inner product)
+\begin{equation}\label{eq:adaptedcoor}
+\phi(V)^{\sigma} = \frac{i \text{tr}(\ln (VU^{\dagger}) \sigma)}{2^n}
+\end{equation}
+where $\ln$ is any suitable branch of the natural logarithm.
+
+We call this altas as the natural adapted (Pauli) coordinate of $SU(2^n)$.
+(Nielson called it natural adapted coordinate. Puali is my own word.)
+
+We have the following proposition, which is proposition 1 in \cite{nielsen05}.
+
+\begin{proposition}
+    Let $U(t)$ be a smooth curve in $SU(2^n)$. Then 
+
+    \begin{enumerate}
+        \item $i \frac{dU}{dt} U^{\dagger}$ is Hermitian
+        \item The natural $U(t)$ adapted coordinate $y^{\sigma}$ tangent to the curve $[U]_t \in T_{U(t)}SU(2^n)$ are determined by 
+            \begin{equation}\label{eq:ac}
+                y \cdot \vec{\sigma} = i \frac{dU}{dt} U^{\dagger}
+            \end{equation}
+        Or equivalently 
+        $y^{\sigma} = i tr(\frac{dU}{dt} U^{\dagger} \sigma)/2^n$
+    \end{enumerate}
+
+\end{proposition}
+
+Let us unpack the notation $y \cdot \vec{\sigma}$ in equation \eqref{eq:ac}.
+Here, we denote $\vec{\sigma}$ as the vector of all generalised Pauli matrices on $n$ qubits.
+That is, $\sigma$ is a vector with $4^n - 1$ terms and each term is a Pauli matrix.
+$y \in \mathbb{R}^{4^n - 1}$ is the vector of the coordinate. 
+Note $y \cdot \vec{\sigma}$ is the usual dot product, which gives a sum of matrices and is therefore a matrix, matching the RHS of the equation. 
+
+Recall that 
+$$
+H(t) = \sum_{\sigma} \gamma^{\sigma}(t) \sigma, \qquad
+\frac{dV}{dt} = - iH(t) V,  V(0) = I, V(1) = U
+$$
+Let $W = V(a)$ for some time $a$. 
+Note that the $V(a)$ adapted coordinte at $W$ on the curve $V(t)$ is
+$$
+i \frac{dV}{dt}V^{\dagger} = -i \cdot i H(a) V^{\dagger} (a)V(a) = H(a)
+$$
+which is exactly the hamiltonian control function at time $a$.
+
+
+
+
+\begin{lemma}
+    Let $H_p(t)$ be the projected Hamiltonian of $H(t)$ that synthesizing $U$ with only one and two body interactions. 
+    Let $U_p$ be the corresponding unitary generated by $H_p(t)$. 
+    Then 
+    $$
+    ||U - U_p|| \leq \frac{2^n d([U])}{p}
+    $$
+\end{lemma}
+
+\section{A Lower Bound}
+
+Let $\mathcal{G}$ be some set of universal gates on $q$ qubits that can be written in the form $\exp(-i \alpha \sigma)$. 
+Suppose that $\mathcal{H}$ is some set of Hermitian matrices such that the map $\mathcal{H}\rightarrow  \mathcal{G}: H \mapsto \exp(-i H)$ is one to one and unto. 
+On the tangent bundle of $SU(2^n)$, we define the notation $(V, H)$ as 
+$V \in SU(2^n)$ and $H = \frac{d \exp(-iHt)V}{dt}|_{t=0} \in T_V SU(2^n)$.
+
+\begin{definition}[G-bounding Local Metric]
+    A local metric $F$ on $SU(2^n)$ is called $\mathcal{G}$-bounding if 
+    $$
+    F(V, H) \leq 1
+    $$
+    for all $(V, H)$ such that $H \in \mathcal{H}$.
+\end{definition}
+
+\begin{theorem}
+    Suppose $\mathcal{G}$ is a exactly universal gate set on $q$ qubits and $\mathcal{H}$ is the corresponding one to one Hamiltonian related by the exponential map.
+
+    If $F$ is a $\mathcal{G}-$bounding local metric on $SU(2^n)$, then for any fixed $U$ in $SU(2^n)$, we have 
+    $$
+    d_F(I, U) \leq m_{\mathcal{G}}(U)
+    $$
+
+where $d_F(I, U)$ is the minimum distance from $I$ to $U$ under the local metric $F$, and $m_{\mathcal{G}}(U)$ is the minimum number of gates from $\mathcal{G}$ needed to synthesize $U$ 
+\end{theorem}
+This is theorem 1 in \cite{nielsen05}.
+
+
+\section{Finsler Geometry}
+
+We need the following assumption on the cost function 
+\begin{enumerate}
+    \item It is smooth (infinitely differentiable)
+    \item It satisfy strick triangle inequality, i.e. $f(x+y) < f(x) + f(y)$ for $x, y \neq 0$.
+    \item The $(4^n - 1) \times (4^n - 1)$ Hessian matrix  of $f^2$ is positive definite for $x \neq 0$.
+    Recall the Hessian matrix is
+$$H_{\sigma \tau} = \frac{\partial ^2 f^2}{2 \partial y^{\sigma} \partial y^{\tau}}$$
+\end{enumerate}
+
+\begin{definition}[Indicatrix]
+    THe indicatrix of $f$, denoted as $S_f$ all those points $y$ such that $f(y) = 1)$.
+    The unit ball $B_f$ is the set of points $y$ such that $f(y) \leq 1$.
+\end{definition}
+
+Assuming $f$ is positive homogeneous, we can prove that the unit ball is convex if and only if it satisfies the triangle inequality, 
+and the unit ball is strictly convex (any line joining two points of $B_f$ lies entirely in the interior of $B_f$) if and only if it satisfies the strict triangle inequality.
+
+Let $y_0$ be point on the indicatrix $S_f$, and $P$ be the tangent hyperplane to $S_f$ at $y_0$.
+Hessian beng positive definite implies that $P$ intersects $S_f$ at exactly one point, which is $y_0$.
+
+Finsler geometry gives us the following theorems.
+
+\begin{theorem}[Hopf-Rinow Theorem]
+    Let $M$ be a connected Finsler manifold. The infimum geodesic is always achieved by a smooth curve.
+\end{theorem}
+
+
+
+\begin{theorem}[Euler's Theorem]
+    We have the followng identities 
+    \begin{align}
+    \sum_{\sigma} y^{\sigma} \frac{\partial f^2}{\partial y^{\sigma}} &= 2f(y) \label{eq:euler}\\
+    \sum_{\sigma, \tau} y^{\sigma} y^{\tau} \frac{\partial^2 f}{\partial y^{\sigma} \partial y^{\tau}} &= 2F^2(y)\\ 
+\end{align}
+\end{theorem}
+
+\subsection{Examples of Local Metrics}
+
+We require our local metric to satisfy 
+
+\begin{enumerate}
+    \item It is $\mathcal{G}$-bounding for some universal gate set $\mathcal{G}$.
+    \item It shall be Finsler metric 
+    \item There exist family of unitaries indexed by $n$ and with long minimal geodesics according to $F$, that is, families of unitaires $U_n$ such that $d_F(I, U_n) $ scales exponentially with $n$.
+    \item $d_F(I, U)$ is polynomially equivalent to $m_{\mathcal{G}}(U)$ 
+    \item $d_F(I, U)$ is computable for any $U$ in $SU(2^n)$.
+\end{enumerate}
+
+Here we define four metrics 
+
+\begin{align*}
+    F_1(U, y) &:= \sum_{\sigma} |y^{\sigma}| \\
+    F_2(U, y) &:= \sqrt{\sum_{\sigma} (y^{\sigma})^2}\\
+    F_p(U, y) &:= \sum_{\sigma} p(\sigma) |y^{\sigma}| \\
+    F_q(U, y) &:= \sqrt{\sum_{\sigma} q(\sigma) (y^{\sigma})^2}
+\end{align*}
+
+\subsection{Geodesic Equation}
+
+Nielsen showed in \cite{nielsen05}, that the geodesic equation is equivalent to 
+
+\begin{align}
+    \frac{d}{dt} \left(\frac{ \partial F^2}{\partial y^j}\right) = \frac{\partial F^2}{\partial x^j} 
+\end{align}
+
+Using Euler's theorem \eqref{eq:euler}, we can show that any solution has constant speed
+$$
+\frac{dF^2}{dt} = 0
+$$
+
+\section{An Upper Bound}
+
+This section is a summary of \cite{nielsen06}
+
+Let us choose the following cost function $F_q$ 
+$$
+F_q(H) = \sqrt{\sum_{\sigma} h_{\sigma}^2 + p^2 \sum_{\tau} h_{\tau}^2 }
+$$
+where $H(t)$ is a hamiltonian with pauli expansion $H(t) = \sum_{\sigma} h_{\sigma}(t) \sigma + \sum_{\tau} h_{\tau}(t) \tau$ and $\sigma$ are one and two body interactions, while $\tau$ are three or more body interactions.
+
+The length of the curve $U(t) = \exp(-i H(t))$ is
+$$ l(U(t)) = \int_0^{t_0} F_q(H(t)) dt$$
+The distance from $U$ to $V$ is the length of the minimal geodesic connecting them.
+Let us use $d([U])$ to denote the minimal length from $I$ to $U$.
+
+Nielsen claimed that 
+this distance is equivalent to the distance induced by Riemannian metric 
+$$
+g_{\sigma  \tau} =
+\begin{cases}
+    0  & \sigma \neq \tau \\ 
+    1  & \sigma = \tau \text{ and } \sigma \text{ is one or two body} \\
+    p^2 &  \text{ otherwise }
+\end{cases}
+$$
+(To Be honest, I am a little confused about this.)
+
+\begin{lemma}
+    let $H_p(t)$ be the projected Hamiltonian of $H(t)$ onto one and two body interactions, where $H(t)$ synthesizes $U$.
+    Let $U_p$ be the corresponding unitary generated by $H_p(t)$. 
+    Then
+    $$
+    ||U - U_p|| \leq \frac{2^n d([U])}{p}
+    $$
+\end{lemma}
+
+\begin{lemma}
+    Let $U$ be an $n$-qubit unitary generated by applying a time dependent Hamiltonian $H(t)$ staisfying $||H(t)|| \leq c$ for some constant $c$ over a time interval $[0, \Delta]$. 
+    We define the mean Hamiltonian $\bar{H} = \frac{1}{\Delta} \int_0^{\Delta} H(t) dt$. 
+    Then the unitary $U$ can be approximated by $\exp(-i \bar{H} \Delta)$ such that 
+    $$
+    ||U - \exp(-i \bar{H} \Delta)|| \leq 2(e^{c\Delta} - 1 - c\Delta) = O(c^2 \Delta^2)
+    $$
+    (Where we apply tayler expannion to give the error approximation)
+\end{lemma}
+
+\begin{lemma}\label{lemma:approximation}
+    Suppose $H$ is an $n$-qubit one or two body Hamiltonian whose Pauli coefficients satisfy $|h_{\sigma}| \leq 1$ for all $\sigma$. 
+    Then there exists a unitary $U_A$ such that 
+    $$
+    ||\exp(-i H \Delta) - U_A|| \leq c_2 n^4 \Delta^3
+    $$
+    and $U_A$ can be synthesized exactly by at most
+    $$ \frac{c_1 n^2}{\Delta}$$ one or two body gates, wehre $c_1$, $c_2$ are some constants independent of $n$ and $\Delta$.
+
+    In particular, 
+    $$
+    ||U_p^{\Delta} - \exp(-i \bar{H} \Delta)|| \leq 2 \left(e^{3/\sqrt{2}n\Delta}  - \left(1+ \frac{3}{\sqrt{2}} n \Delta\right)\right)
+    $$
+\end{lemma}
+
+Therefore we can approximate any $U$ in $SU(2^n)$ in the following way.
+
+\begin{enumerate}
+    \item Project $U$ to $U_p$, where $U_p$ is generated by one and two body Hamiltonian $H_p(t)$, with error $||U - U_p|| \leq \frac{2^n d([U])}{p}$. 
+        Choosing $p = 4^n$ gives
+        $$||U - U_p|| \leq \frac{d(I, U)}{2^n}$$
+    \item Let $U_p$  be parametrized by $H_p(t)$, where $H_p(d[U]) = U_p$.
+        Divide the time interval $[0, d([U])]$ into $N$ equal intervals proof length $\Delta = d([U])/N$. Let $U_p^j$ be the corresponding unitary generated by $H_p(t)$ on the interval $[j\Delta, (j+1)\Delta]$.
+        Let $U_m^j$ be the corresponding unitary generated by the mean Hamiltonian $\bar{H}_p^j$ on the interval $[j\Delta, (j+1)\Delta]$. 
+        We have 
+        $$|| U_p^j - U_m^j|| \leq 2\left(\exp(3\sqrt{2} n \Delta) - (1 + \frac{3}{\sqrt{2}} n \Delta)\right) = O(n^2\Delta^2)$$
+    \item The unitary $U_m^j$, which is generated by time-independent hamiltonian, can be approximated by $U_A^j$, which can be exactly synthesized by at most $\frac{c_1 n^2}{\Delta}$ one and two body gates, with error $$||U_m^j - U_A^j|| \leq c_2 n^4 \Delta^3$$.
+    \item Denote $U_A = \prod_{j=0}^{N-1} U_A^j$. 
+        Let the length $\Delta = \frac{d(I, U)}{N}$, where $N$ is the number of intervals we subdivide the path between $I$ and $U$.
+        Then we have
+        \begin{align}
+            ||U - U_A|| &\leq ||U - U_p|| + ||U_p - U_A|| \nonumber \\
+            &\leq \frac{d(I, U)}{2^n} + \sum_{j=0}^{N-1} ||U_p^j - U_A^j|| \nonumber \\
+            &\leq \frac{d(I, U)}{2^n} + \sum_{j=0}^{N-1} ||U_p^j - U_M^j|| + ||U_M^j - U_A^j|| \nonumber \\
+            &\leq \frac{d(I, U)}{2^n} + \frac{2d(I, U)}{\Delta} (e^{n\Delta} - 1 - n\Delta) + \frac{d(I, U)}{\Delta} \cdot c_2 n^4 \Delta^3   \nonumber \\ 
+            & = \frac{d(I, U)}{2^n} +  d(I, U)O(n^2 \Delta) 
+            + d(I, U) \cdot O(n^4 \Delta^2)  \label{eq:totalerror}
+        \end{align}
+\end{enumerate}
+
+if we choose $\Delta = \Omega (\frac{1}{n^2 d(I, U)})$, the error term becomes 
+
+$$
+\frac{d(I, U)}{2^n} + O(1) + O(\frac{1}{d(I, U)})
+$$
+The the number of gates we need is 
+$$
+O(\frac{n^2}{\Delta} \cdot N) = O(\frac{n^2 d(I, U)}{\Delta^2}) = O(n^6 d(I, U)^3)
+$$
+
+If we are allowed to use QAC circuits (that is, we are allowed to prarallelize one and two body gates), we get the following lemma
+
+\begin{lemma}
+    Suppose $H$ is an $n$-qubit one or two body Hamiltonian whose Pauli coefficients satisfy $|h_{\sigma}| \leq 1$ for all $\sigma$. 
+    Then there exists a unitary $U_A$ such that 
+    $$
+    ||\exp(-i H \Delta) - U_A|| \leq c_2 n^2 \Delta^3
+    $$
+    and $U_A$ can be synthesized exactly by QAC circuits with at most 
+    $$ \frac{c_1 n}{\Delta}$$
+   one or two body gates, where $c_1$, $c_2$ are some constants independent of $n$ and $\Delta$.
+\end{lemma}
+
+\begin{proof}
+   This uses the fact that we can pack $n$ one qubit gates into one layer and $(n-1)(n)/2$ two qubit gates, that into at most $n$ layers. 
+
+   Assuming there are even number of qubits. Our remark \ref{rem:two-body-gate-layers} shows that we can pack all of the two body gates into $n-1$ layers. 
+    
+   So given a time independent Hamiltonian that is sum of only one and two body interactions, we can write $H \Delta = P_0 + P_1 +\cdots +P_{z}$, where $z \leq n $, and $P_0$ is sum of all one body interactions, and each of $P_i$, $ i \geq 1$ is parallelized two body interactions.
+
+   Now, apply the exactly the same arguments as in lemma \ref{lemma:approximation}, we can show that
+   $$
+   ||\exp(-iH \delta) - U^N_{\Delta^2}|| \leq c_2 n^2 \Delta^3
+   $$
+   and we need at mot $c_1 n^2 / \Delta$ parallelized gates to synthesize $U^N_{\Delta^2}$.
+\end{proof}
+
+Using this bound, we found that the error term in equation \eqref{eq:totalerror} becomes
+$$
+\frac{d(I, U)}{2^n} + d(I, U) O(n^2 \Delta) + d(I, U) O(n^2 \Delta^2)
+$$
+
+choosing the same delta the error term becomes
+$$
+\frac{d(I, U)}{2^n} + O(1) + O(\frac{1}{d(I, U) n^2})
+$$
+
+And the total number of gates we need is 
+
+$$
+O(n^5 d(I, U)^3)
+$$
+
+
