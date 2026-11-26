@@ -1,0 +1,15 @@
+\begin{abstract}
+    Given a unitary matrix, $U$, which is considered as a quantum circuit, a common measure of its the complexity with respective to a set of gates, $\G$, is the minimal number of gates in $\G$ that are required to exactly synthesize $U$.
+
+    Nielson\cite{nielsen05, nielsen06} first proposed the following geometric theory on quantum circuit complexity. Let $U$ be regarded as a point on the manifold $SU(2^n)$, where $n$ is the number of the qubits. 
+    For any gate set $\G$, if there exists a local metric on $SU(2^n)$ that satisfies certain properties which is called $\G-$bounding, then the complexity of $U$ is bounded below by some polynomial in $d(I, U)$ and $n$, where $d(I, U)$ denotes the length of the minimal geodesic connecting $U$ and $I$ on $SU(2^n)$ with respect to the metric.
+    Under further restrictions of the metric it can also be shown that the upper bound is polynomial in $d(I, U)$ and $n$ as well.
+
+    Finding such a metric for a given $\G$, however, is difficult. 
+We discuss various retrictions on the metric and propose a potential a method to find such metrics using Pauli expansion of hamiltonians that generate unitaries in $\G$ for various gate sets including the clifford gates. 
+We also discuss various ways to calculate the geodesics. 
+
+This geometric approach enabled us to use the vast repertoire of tools in differential geometry to study the complexity of quantum circuits. 
+For example, the complexity of synthesizing $U$ allowing ancilla qubits is equivalent to considering the a geodesic on the product manifold.
+We explore the various ramifications of this idea.
+\end{abstract}
