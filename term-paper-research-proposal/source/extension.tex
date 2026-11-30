@@ -1,0 +1,20 @@
+\chapter{Extension}
+
+\section{Clifford Gates}
+
+Recall that the definition of Clifford gates is that they can fix Pauli gates by conjugation. 
+
+\begin{definition}\label{defi: clifford}
+    $U$ is a clifford gate if for all generalized Pauli gate, $X$, we have $UXU^{\dagger}$ is also a generalized Pauli matrix.
+\end{definition}
+
+It can be shown that Clifford gates are composed of exactly the the composition of following unitaries (as well as their tensor product) 
+
+\begin{theorem}
+Clifford gates are composed of 
+$H, CNOT, S = \sqrt{Z}, I$, their finite arbitrary composition and tensor product. 
+\end{theorem}
+
+\begin{theorem}
+Clifford + $T$ gate ($T = (Z)^{1/4}$) is set of universal gates. 
+\end{theorem}

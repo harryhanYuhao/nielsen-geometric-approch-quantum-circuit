@@ -2,6 +2,60 @@
 
 \section{Pauli Expansion of Quantum Operator}\label{sec:pauli expansion}
 
+Let us first recall the definition of Pauli matrices. 
+
+\begin{definition}[Pauli Matrices]
+    Pauli matrices are 
+    \begin{equation}
+        Z = 
+        \begin{bmatrix}
+        1 & 0 \\ 
+        0 & -1
+        \end{bmatrix}, 
+        X = 
+        \begin{bmatrix}
+        0 & 1 \\ 
+        1 & 0
+        \end{bmatrix}, 
+        Y = 
+        \begin{bmatrix}
+        0 & -i \\ 
+        i & 0
+        \end{bmatrix}
+    \end{equation}
+
+    A generalised Pauli matrix is of the form $P_1 \otimes P_2 \otimes \cdots \otimes P_n$, where each $P_i \in \{I, Z, X, Y\}$.
+    The number of of non identity component of a Pauli Matrices is called the \emph{degree of Pauli matrices}.
+\end{definition}
+
+Notice that $Z, X, Y$ have eigen-decomposition
+
+$$
+        Z = 
+        I
+        \begin{bmatrix}
+        1 & 0 \\ 
+        0 & -1
+        \end{bmatrix}
+        I,
+        X = 
+        H
+        \begin{bmatrix}
+        1 & 0 \\ 
+        0 & -1
+        \end{bmatrix}
+        H
+        ,
+        Y = 
+        P
+        \begin{bmatrix}
+        1 & 0 \\ 
+        0 & -1
+        \end{bmatrix}
+        P^{\dagger}
+$$
+Where $I$ is identity, $H = \frac{1}{\sqrt{2}} \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$, and $P = \frac{1}{\sqrt{2}} \begin{bmatrix} 1 & 1 \\ i & -i \end{bmatrix}$.
+
 
 % section  (end)
 
